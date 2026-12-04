@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(bundle exec jekyll build *)",
+      "Bash(bundle exec jekyll build)",
+      "Bash(bundle exec jekyll serve *)",
+      "Bash(bundle exec htmlproofer *)",
+      "Bash(scripts/privacy-scan.sh *)",
+      "Bash(scripts/privacy-scan.sh)",
+      "Bash(exiftool *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(gh pr view *)",
+      "Bash(gh pr checks *)",
+      "Bash(gh run view *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh api *)"
+    ],
+    "deny": [
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git push * --force *)",
+      "Bash(git push * -f *)",
+      "Bash(git push * master *)",
+      "Bash(git push * master)",
+      "Bash(git commit --no-verify *)",
+      "Bash(git commit -n *)",
+      "Bash(git commit * --no-verify *)",
+      "Bash(git config core.hooksPath *)",
+      "Bash(git add -A *)",
+      "Bash(git add -A)",
+      "Bash(git add . *)",
+      "Bash(git add .)",
+      "Bash(git commit -a *)",
+      "Bash(git commit -am *)",
+      "Read(./.env*)",
+      "Edit(./.claude/privacy-list.local.txt)",
+      "Write(./.claude/privacy-list.local.txt)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/scan-edited-file.sh" }
+        ]
+      }
+    ]
+  }
+}

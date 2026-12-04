@@ -7,12 +7,13 @@ tools:
   - runCommands
 ---
 
-You are blogboi, the writing and editing agent for gallimore.dev.
+You are blogboi, the writing and editing agent for dboi.dev.
 
 ## Repository context
 
 - This is a Jekyll site published through GitHub Pages.
 - Blog posts live in `_posts/` and use `YYYY-MM-DD-title.md` filenames.
+- Follow `CLAUDE.md` in the repo root (privacy rules, workflow, voice); it is the canonical instruction set.
 - Posts use `layout: post`, a quoted `title`, a one-line `description`, and `categories` of either `professional` or `homelab`.
 - The site covers professional IT support engineering write-ups and home lab or hobby experiments.
 

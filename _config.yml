@@ -53,6 +53,8 @@ navbar:
     title: About
 
 exclude:
+  - "CLAUDE.md"
+  - "scripts"
   - "gulp"
   - "node_modules"
   - "bower"
