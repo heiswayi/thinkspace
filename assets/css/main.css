@@ -164,3 +164,24 @@ body {
 .site-footer .social-links a:hover {
   color: var(--ink);
 }
+
+/* Coming soon placeholder */
+.coming-soon {
+  padding: 3rem 1rem;
+}
+
+.coming-soon-icon {
+  font-size: 2.5rem;
+  color: var(--muted);
+}
+
+.coming-soon-title {
+  font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.25rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.coming-soon-text {
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}

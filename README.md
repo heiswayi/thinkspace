@@ -29,3 +29,13 @@ Post content here.
 ```
 
 `categories` drives the small badge shown next to the post on the home page and post header — use `professional` or `homelab` to signal which hat was on.
+
+## Draft pages
+
+`/projects/` and `/homelab/` currently show a "coming soon" placeholder (`_includes/coming-soon.html`). Their real content lives in `drafts/` with `published: false`, so GitHub Pages never builds it. To preview locally:
+
+```
+bundle exec jekyll serve --unpublished
+```
+
+then visit `/drafts/projects/` or `/drafts/homelab/`. When a page is ready, move it back to the repo root, set its `permalink` to `/projects/` (or `/homelab/`), delete the `published: false` line, and remove the placeholder file it replaces.

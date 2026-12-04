@@ -40,6 +40,7 @@
 
   <meta name="description" content="{{ page_description }}">
   <meta name="keywords" content="{% if page.keywords %}{{ page.keywords }}{% else %}{{ site.keywords }}{% endif %}">
+  {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
 
   <meta name="HandheldFriendly" content="True">
   <meta name="MobileOptimized" content="320">
