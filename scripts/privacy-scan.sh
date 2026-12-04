@@ -30,10 +30,11 @@ if [ $# -eq 0 ]; then
   else
     echo "privacy-scan: gitleaks not installed (brew install gitleaks)" >&2; exit 2
   fi
-  # added lines only, prefixed with file name
+  # added lines only, as file:line:content (line = position in the new file)
   text=$(git diff --cached -U0 --no-color --diff-filter=ACMR | awk '
     /^\+\+\+ b\//{f=substr($0,7); next}
-    /^\+/ && !/^\+\+\+/{print f": "substr($0,2)}')
+    /^@@/{split($3,a,","); n=substr(a[1],2)+0; next}
+    /^\+/ && !/^\+\+\+/{print f":"n":"substr($0,2); n++}')
   images=$(git diff --cached --name-only --diff-filter=ACMR | grep -iE '\.(jpe?g|png|heic|webp|tiff?)$' || true)
 else
   mode=files
